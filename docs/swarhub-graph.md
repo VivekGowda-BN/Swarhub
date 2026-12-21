@@ -4,6 +4,10 @@ Start here for the active application. Follow the relevant edge to its source. D
 
 ## Current handoff
 
+- 21 Dec 2026: Refreshed only the listings and review date in `studio/opportunities.js`. The board now has 22 calls (17 new, five retained) from BandMate, StarClinch, MyRangManch, Talentrack, Entertainers Worldwide and KJ Motion Pictures. Checked the original posts, unique links and IDs, source icons and all five categories. Frontend lint and build passed. Re-check StarClinch availability and the Delhi NCR party and Whitefield jam by 23 December.
+
+- 2 Dec 2026: `studio/opportunities.js` supplies 19 manually curated calls from BandMate, MyRangManch and Entertainers Worldwide to `Portfolio.jsx` (filtered board) and `Feed.jsx` (first three calls). The board displays the review date and the publisher rather than frozen relative ages. Frontend lint/build and Chrome checks for filter destinations, Feed links and compact layouts passed. Re-check the Bengaluru classic-rock call by its 5 December closing date.
+
 - The GitHub repository, local `origin`, README link, and `Studio.jsx` footer now point to [VivekGowda-BN/Swarhub](https://github.com/VivekGowda-BN/Swarhub). Verified the canonical name and empty topic list with GitHub CLI. No migration is needed for the rename.
 
 - Deployment target: `swarhub.vercel.app`. `frontend/vercel.json` configures Vite, SPA navigation, `/art` caching and security headers; `README.md` documents the production Supabase variables and callback allowlist.

@@ -5,7 +5,7 @@ import {motion,useReducedMotion,useSpring} from 'framer-motion';
 import {Topology} from './Dashboard';
 import {audioSource} from './playback';
 import Contributions from './Contributions';
-import {opportunities,opportunityTypes,platformIcons,sources} from './opportunities';
+import {checkedAt,opportunities,opportunityTypes,platformIcons,sources} from './opportunities';
 import {prepareProfilePhoto,safePhoto} from './profilePhoto';
 
 function ListeningRoom({project}){
@@ -44,7 +44,7 @@ function OpportunityCard({call,index}){
     <div className="opp-meta">
       <span><MapPin size={13}/>{call.city}</span>
       <span><Music2 size={13}/>{call.instrument}</span>
-      <span className="opp-age">{call.posted}</span>
+      <span>{call.source}</span>
     </div>
   </motion.a>;
 }
@@ -55,7 +55,8 @@ export function Opportunities(){
   return <section className="work wrap opportunities-page">
     <header className="opp-head">
       <div className="opp-heading"><h1>Opportunities<span>.</span></h1>
-        <p className="intro">Find a band, join a session, or audition for a music video.</p></div>
+        <p className="intro">Find a band, join a session, or audition for a music video.</p>
+        <small>Listings last checked {checkedAt}.</small></div>
     </header>
     <div className="opp-toolbar"><div className="filters" role="group" aria-label="Filter opportunities">
       {opportunityTypes.map(t=><button key={t} aria-pressed={filter===t} onClick={()=>setFilter(t)}>{t}</button>)}
