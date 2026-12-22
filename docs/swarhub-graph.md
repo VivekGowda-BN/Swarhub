@@ -4,6 +4,8 @@ Start here for the active application. Follow the relevant edge to its source. D
 
 ## Current handoff
 
+- 23 Dec 2026: `frontend/index.html` now links the original transparent 512px icon and smaller SwarHub icons derived from `public/art/swarhub-mark.png`. The missing `/favicon.ico` now serves seven sizes. Chrome branding, production build and local/live SEO checks passed. Verified all four deployed icons return HTTP 200 and match the local files. Search Console ownership and sitemap submission succeeded per the owner. Manual indexing hit Google's daily limit; Google's favicon refresh is pending.
+
 - 23 Dec 2026: Published the owner's Google Search Console verification tag in `frontend/index.html`. Checked the exact tag on the production homepage before and after JavaScript; build and local/live SEO checks passed. Keep the tag for periodic verification. The owner needs to click Verify, submit `sitemap.xml` and use URL Inspection in Search Console.
 
 - 22 Dec 2026: SEO deployed to `swarhub.vercel.app`. Vite prerenders `/`, `/capture` and `/opportunities` with the guest React components. `src/seo.js` supplies metadata for builds and client navigation. Add any new public route to `publicPaths` via the pages map, `seo/render.jsx`, `public/sitemap.xml` and `vercel.json`; add private routes to the workspace rewrite. `node frontend/scripts/testSeo.mjs --live` passed, as did local SEO, lint, build, branding, auth, capture and security checks. IndexNow returned 202 for all three public URLs (key verification pending). Google can discover the sitemap via robots.txt. Direct Google submission and URL inspection need an owner-verified Search Console property. Production uses the linked `frontend/` Vercel project, separate from GitHub pushes.
@@ -60,7 +62,8 @@ flowchart TD
   shell --> artist["/profile · Portfolio.jsx"]
   shell --> auth["/login, /signup and /auth/callback · Auth.jsx"]
   shell --> reset["/forgot-password and /reset-password · PasswordReset.jsx"]
-  entry -->|favicon| favicon["public/art/swarhub-tab-white.png"]
+  entry -->|favicons| favicon["public/favicon-96x96.png · public/favicon.ico · public/art/swarhub-tab-white.png"]
+  entry -->|touch icon| touch["public/apple-touch-icon.png"]
   shell -->|navigation| mark["public/art/swarhub-mark.png"]
   auth -->|account pages| mark
   auth --> supa["lib/supabase.js · Supabase client and callback URL"]

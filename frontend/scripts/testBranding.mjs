@@ -22,8 +22,20 @@ try {
   assert.match(await mark.getAttribute('src'), /\/art\/swarhub-mark\.png$/);
   assert.equal(await mark.evaluate((image) => image.naturalWidth), 512, 'The 512px mark must decode');
   assert.match(await mark.evaluate((image) => getComputedStyle(image).filter), /invert\(1\)/, 'The header mark is recoloured for the dark nav');
-  // Check the actual tab icon, which cannot inherit the header's CSS filter.
-  const icon = await page.locator('link[rel=icon]').evaluate(async (link) => {
+  // Each search, browser and touch icon must decode at an advertised size.
+  const icons = await page.locator('link[rel=icon],link[rel=apple-touch-icon]').evaluateAll(links =>
+    Promise.all(links.map(async link => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      const size = `${image.naturalWidth}x${image.naturalHeight}`;
+      return [new URL(link.href).pathname, link.sizes.contains(size)];
+    })));
+  assert.deepEqual(Object.fromEntries(icons), {
+    '/favicon-96x96.png': true, '/favicon.ico': true,
+    '/art/swarhub-tab-white.png': true, '/apple-touch-icon.png': true,
+  });
+  const icon = await page.locator('link[rel=icon][sizes="512x512"]').evaluate(async (link) => {
     const image = new Image();
     image.src = link.href;
     await image.decode();
@@ -49,7 +61,7 @@ try {
   assert.equal(await authMark.evaluate((image) => image.naturalWidth), 512);
   await page.screenshot({ path: join(tmpdir(), 'swarhub-brand-auth.png'), clip: { x: 380, y: 80, width: 520, height: 260 } });
 
-  console.log('PASS transparent 512px brand mark in header, auth card and favicon');
+  console.log('PASS header and auth marks, PNG and ICO favicons, and Apple touch icon');
 } finally {
   await browser?.close();
   await server.close();
