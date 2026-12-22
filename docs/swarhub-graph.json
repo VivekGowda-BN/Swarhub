@@ -85,7 +85,19 @@
       "group": "frontend"
     },
     {
+      "id": "frontend/scripts/testSeo.mjs",
+      "group": "frontend"
+    },
+    {
       "id": "frontend/scripts/testSupabaseLive.mjs",
+      "group": "frontend"
+    },
+    {
+      "id": "frontend/seo/prerender.mjs",
+      "group": "frontend"
+    },
+    {
+      "id": "frontend/seo/render.jsx",
       "group": "frontend"
     },
     {
@@ -179,6 +191,10 @@
     {
       "id": "frontend/src/pages/ProfilePage.jsx",
       "group": "previous-frontend"
+    },
+    {
+      "id": "frontend/src/seo.js",
+      "group": "active-frontend"
     },
     {
       "id": "frontend/src/studio/Auth.jsx",
@@ -410,6 +426,41 @@
     {
       "from": "frontend/scripts/benchmarkTempoKey.mjs",
       "to": "frontend/src/studio/musicFeatures.js",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/scripts/testSeo.mjs",
+      "to": "frontend/src/seo.js",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/scripts/testSeo.mjs",
+      "to": "frontend/src/studio/opportunities.js",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/seo/prerender.mjs",
+      "to": "frontend/src/seo.js",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/seo/render.jsx",
+      "to": "frontend/src/studio/Studio.jsx",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/seo/render.jsx",
+      "to": "frontend/src/studio/Home.jsx",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/seo/render.jsx",
+      "to": "frontend/src/studio/Capture.jsx",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/seo/render.jsx",
+      "to": "frontend/src/studio/Portfolio.jsx",
       "relation": "imports"
     },
     {
@@ -843,6 +894,11 @@
       "relation": "imports"
     },
     {
+      "from": "frontend/src/studio/Studio.jsx",
+      "to": "frontend/src/seo.js",
+      "relation": "imports"
+    },
+    {
       "from": "frontend/src/studio/TakeAnalysis.jsx",
       "to": "frontend/src/studio/audio.js",
       "relation": "imports"
@@ -865,6 +921,11 @@
     {
       "from": "frontend/src/__tests__/signalProfile.test.js",
       "to": "frontend/src/studio/signalProfile.js",
+      "relation": "imports"
+    },
+    {
+      "from": "frontend/vite.config.js",
+      "to": "frontend/seo/prerender.mjs",
       "relation": "imports"
     },
     {

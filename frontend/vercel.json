@@ -1,8 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/capture.html", "destination": "/capture", "permanent": true },
+    { "source": "/opportunities.html", "destination": "/opportunities", "permanent": true },
+    { "source": "/analyse", "destination": "/capture", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+    { "source": "/capture", "destination": "/capture.html" },
+    { "source": "/opportunities", "destination": "/opportunities.html" },
+    { "source": "/(feed|dashboard|profile|preview/profile|login|signup|auth/callback|forgot-password|reset-password|compare)", "destination": "/workspace.html" }
   ],
   "headers": [
     {

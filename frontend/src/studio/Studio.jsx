@@ -17,10 +17,11 @@ import {legacyAuth,supabase} from '../lib/supabase';
 import {safePhoto} from './profilePhoto';
 import {nextPhotoVersion,syncPhoto} from './photoSync';
 import {syncRecordings,trackProjectDeletes} from './recordingSync';
+import {site,updateHead} from '../seo';
 
 const links=[['Feed','/feed'],['Dashboard','/dashboard'],['Capture','/capture'],['Opportunities','/opportunities']];
-const footerLinks=[['Home','/home'],...links,['Profile','/profile']];
-function Brand(){return <Link className="brand" to="/home" aria-label="SwarHub home"><img alt="" src="/art/swarhub-mark.png"/>SwarHub</Link>;}
+const footerLinks=[['Home','/'],...links,['Profile','/profile']];
+function Brand(){return <Link className="brand" to="/" aria-label="SwarHub home"><img alt="" src="/art/swarhub-mark.png"/>SwarHub</Link>;}
 function PreviewProfile(){
   const {openPreview}=useOutletContext();
   const navigate=useNavigate();
@@ -28,7 +29,7 @@ function PreviewProfile(){
   return <p className="wrap">Opening your artist workspace…</p>;
 }
 function Footer(){
-  const page=encodeURIComponent(`${window.location.origin}/home`);
+  const page=encodeURIComponent(`${site}/`);
   return <footer className="site-footer"><div className="wrap footer-grid">
     <div className="footer-signature"><Brand/><a className="footer-credit" href={featured.listen} target="_blank" rel="noreferrer"><Disc3 size={22}/><span><small>Featured recording</small><strong>{featured.title} <i>by</i> {featured.artist}</strong></span><ArrowUpRight size={15}/></a></div>
     <nav aria-label="Footer navigation"><small className="micro">Explore</small>{footerLinks.map(([n,p])=><Link key={p} to={p}>{n}</Link>)}</nav>
@@ -41,12 +42,12 @@ function Footer(){
       <a href={import.meta.env.VITE_INSTAGRAM_URL||'https://www.instagram.com/avicii/'} target="_blank" rel="noreferrer" aria-label={import.meta.env.VITE_INSTAGRAM_URL?'Instagram':'Featured artist on Instagram'} title="Instagram"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div></div></div><div className="wrap foot-base"><span>© {new Date().getFullYear()} SwarHub</span><a href="#main" onClick={e=>{e.preventDefault();window.scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true});}}>Back to top ↑</a></div></footer>;
 }
-function Shell({scope,identity}){
-  const [library,setLibrary]=useState(()=>loadLibrary(scope)),[remote,setRemote]=useState([]),[legacyUser,setLegacyUser]=useState(null),[accountError,setAccountError]=useState(''),[storageError,setStorageError]=useState(''),[menu,setMenu]=useState(false);
+export function Shell({scope,identity}){
+  const [library,setLibrary]=useState(()=>import.meta.env.SSR?{projects:[]}:loadLibrary(scope)),[remote,setRemote]=useState([]),[legacyUser,setLegacyUser]=useState(null),[accountError,setAccountError]=useState(''),[storageError,setStorageError]=useState(''),[menu,setMenu]=useState(false);
   const user=identity?{id:identity.id,email:identity.email,username:identity.user_metadata?.artist_name||identity.user_metadata?.full_name||identity.email?.split('@')[0]}:legacyUser;
-  const {pathname}=useLocation(),navigate=useNavigate(),home=['/','/home'].includes(pathname);
-  const [preview,setPreview]=useState(()=>sessionStorage.getItem('swarhub-preview')==='on'),reduced=useReducedMotion();
-  const [notice,setNotice]=useState(()=>{const text=sessionStorage.getItem('swarhub-notice');if(text)sessionStorage.removeItem('swarhub-notice');return text||'';});
+  const {pathname}=useLocation(),navigate=useNavigate();
+  const [preview,setPreview]=useState(()=>!import.meta.env.SSR&&sessionStorage.getItem('swarhub-preview')==='on'),reduced=useReducedMotion();
+  const [notice,setNotice]=useState(()=>{if(import.meta.env.SSR)return '';const text=sessionStorage.getItem('swarhub-notice');if(text)sessionStorage.removeItem('swarhub-notice');return text||'';});
   const signedIn=scope!=='guest',artistView=signedIn||preview;
   const latest=useRef(library),requestSync=useRef(null),owner=identity?.id;
   const [syncError,setSyncError]=useState('');
@@ -102,7 +103,7 @@ function Shell({scope,identity}){
     }else if(signedIn)clearAuthSession();
     navigate('/home');
   }
-  useEffect(()=>{document.title=`${home?'The musician’s workspace':pathname==='/profile'?'Artist profile':footerLinks.find(([,v])=>v===pathname)?.[0]||'Artist access'} — SwarHub`;window.scrollTo(0,0);},[pathname,home]);
+  useEffect(()=>{updateHead(pathname);window.scrollTo(0,0);},[pathname]);
   useEffect(()=>{
     if(!legacyAuth||!getAuthToken())return;
     let active=true;const options={headers:getAuthHeaders()};

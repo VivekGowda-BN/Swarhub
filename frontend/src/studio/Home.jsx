@@ -9,9 +9,9 @@ export function Wave({peaks,progress=0}) {
   return <svg className="wave" viewBox={`0 0 ${values.length*4} 40`} preserveAspectRatio="none" aria-hidden="true">{values.map((v,i)=>{const h=2+34*v/max;return <rect key={i} x={i*4} y={(40-h)/2} height={h} width="2.4" rx="1" fill={i/values.length<progress?'var(--rust)':'currentColor'}/>;})}</svg>;
 }
 const principles=[
-  {n:'01',title:'What it is',icon:AudioLines,body:'A version-controlled home for recorded music. Every take, branch and mix stays attached to the song it came from — so an idea never disappears into a folder called final_final.'},
+  {n:'01',title:'What is SwarHub?',icon:AudioLines,body:'SwarHub is a browser-based music recorder with version control for songs. Record a take, branch from it to try a different melody, then play both versions back.'},
   {n:'02',title:'Who it’s for',icon:Users,body:'Songwriters, session players, producers and small studios who share work before it is finished. If a voice memo and a DAW session belong to the same story, this is for you.'},
-  {n:'03',title:'Why we built it',icon:GitBranch,body:'Because music does not arrive in one clean file. It arrives in versions. SwarHub borrows the clearest idea from software — history you can revisit — and gives it back to sound.'},
+  {n:'03',title:'How does Git for music work?',icon:GitBranch,body:'Each take keeps a link to the recording it came from. Like a branch in Git, a new arrangement can go in its own direction while the original stays in your song history.'},
 ];
 const rooms=[
   {to:'/feed',label:'Feed',icon:Radio,note:'See what other artists are recording, branching and publishing.'},

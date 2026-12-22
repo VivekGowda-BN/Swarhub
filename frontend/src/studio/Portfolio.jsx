@@ -22,7 +22,7 @@ function ListeningRoom({project}){
 const coverPhotos={Guitar:'strings',Bass:'strings',Keys:'keys',Dholak:'percussion',Vocals:'vocals'};
 
 function OpportunityCard({call,index}){
-  const ref=useRef(null),reduced=useReducedMotion(),[canHover]=useState(()=>window.matchMedia('(hover:hover) and (pointer:fine)').matches);
+  const ref=useRef(null),reduced=useReducedMotion(),[canHover]=useState(()=>!import.meta.env.SSR&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);
   const rotateX=useSpring(0,{stiffness:170,damping:20,mass:.6}),rotateY=useSpring(0,{stiffness:170,damping:20,mass:.6});
   function move(e){
     const el=ref.current;
