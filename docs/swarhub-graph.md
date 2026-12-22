@@ -4,6 +4,8 @@ Start here for the active application. Follow the relevant edge to its source. D
 
 ## Current handoff
 
+- 23 Dec 2026: Published the owner's Google Search Console verification tag in `frontend/index.html`. Checked the exact tag on the production homepage before and after JavaScript; build and local/live SEO checks passed. Keep the tag for periodic verification. The owner needs to click Verify, submit `sitemap.xml` and use URL Inspection in Search Console.
+
 - 22 Dec 2026: SEO deployed to `swarhub.vercel.app`. Vite prerenders `/`, `/capture` and `/opportunities` with the guest React components. `src/seo.js` supplies metadata for builds and client navigation. Add any new public route to `publicPaths` via the pages map, `seo/render.jsx`, `public/sitemap.xml` and `vercel.json`; add private routes to the workspace rewrite. `node frontend/scripts/testSeo.mjs --live` passed, as did local SEO, lint, build, branding, auth, capture and security checks. IndexNow returned 202 for all three public URLs (key verification pending). Google can discover the sitemap via robots.txt. Direct Google submission and URL inspection need an owner-verified Search Console property. Production uses the linked `frontend/` Vercel project, separate from GitHub pushes.
 
 - 21 Dec 2026: Refreshed only the listings and review date in `studio/opportunities.js`. The board now has 22 calls (17 new, five retained) from BandMate, StarClinch, MyRangManch, Talentrack, Entertainers Worldwide and KJ Motion Pictures. Checked the original posts, unique links and IDs, source icons and all five categories. Frontend lint and build passed. Re-check StarClinch availability and the Delhi NCR party and Whitefield jam by 23 December.
@@ -48,6 +50,7 @@ flowchart TD
   sitemap --> publicHTML
   indexnow["IndexNow · public key in public/0931356de1534be3920fa2046a4cd7ee.txt"] --> publicHTML
   entry["frontend/index.html → src/main.jsx"] --> shell["studio/Studio.jsx · router, session, workspace, sync loop"]
+  entry --> verification["google-site-verification · Search Console URL-prefix property https://swarhub.vercel.app/"]
   entry --> css["studio/studio.css, workspace.css, community.css, home.css, opportunities.css · layout, instrument surfaces, motion"]
   shell --> home["/ and /home · Home.jsx · hero, idea and navigation guide"]
   shell --> feed["/feed · Feed.jsx · sample community repositories and local stars"]
