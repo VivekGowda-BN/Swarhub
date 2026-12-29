@@ -79,8 +79,8 @@ label.search-projects {display:flex;flex-direction:row;align-items:center;gap:9p
 .btn.solo-button {background:#aa4129;border-color:#903b26;border-radius:99px;box-shadow:0 4px 9px #873d2429;color:#fffaf0;padding:6px 19px 6px 7px;gap:9px}
 .solo-button span {display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#fff0db;color:#9e3d25}.btn.solo-button:hover {background:#913521;box-shadow:0 5px 14px #873d2440}
 /* One circular spectrum, drawn from the microphone. */
-.capture-bed {background:linear-gradient(180deg,#090a0c99 0%,#090a0c38 42%,#08090bd1 100%),url('/art/capture-recorder.webp') left center/cover no-repeat #131417;padding-block:34px 30px;color:#fff6e9;border:1px solid #2a2b30;box-shadow:inset 0 1px 0 #ffffff18,inset 0 -28px 44px -28px #07080ab8}
-.capture-bed.drag {background:linear-gradient(180deg,#14161ac2 0%,#14161a52 42%,#08090be0 100%),url('/art/capture-recorder.webp') left center/cover no-repeat #131417;border-color:#ffb38f;box-shadow:inset 0 0 0 2px #ffb38f,inset 0 1px 0 #ffffff24}
+.capture-bed {background:linear-gradient(180deg,#07100ec7 0%,#07100e5c 45%,#050b0ad9 100%),url('/art/capture-recorder-green.webp') left center/cover no-repeat #0e1711;padding-block:34px 30px;color:#fff6e9;border:1px solid #26302a;box-shadow:inset 0 1px 0 #ffffff18,inset 0 -28px 44px -28px #050908b8}
+.capture-bed.drag {background:linear-gradient(180deg,#141a16c2 0%,#141a1666 45%,#080d0be0 100%),url('/art/capture-recorder-green.webp') left center/cover no-repeat #0e1711;border-color:#ffb38f;box-shadow:inset 0 0 0 2px #ffb38f,inset 0 1px 0 #ffffff24}
 .capture-bed>small,.capture-bed .plain {text-shadow:0 1px 8px #06070ae6}
 .capture-stage {position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(270px,32vw,392px);aspect-ratio:1;margin:2px auto 6px}
 .capture-stage:before {content:"";position:absolute;inset:15%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#7b4a5f59,transparent 70%);filter:blur(20px)}
