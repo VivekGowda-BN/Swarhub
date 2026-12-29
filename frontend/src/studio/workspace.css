@@ -28,7 +28,7 @@
 .about-layout h2 em { color:var(--rust) }.about-layout .micro { color:#51634c }
 .about-layout h3 { margin:0 0 7px;font-size:19px }.about-layout p { margin:0 0 22px;max-width:580px }.about-layout p:last-child { margin:0 }
 /* Tape recorder and acoustic readout */
-.capture-bed { gap:16px;padding-block:26px;background-color:#000 }
+.capture-bed { gap:16px;padding-block:26px }
 .rec-dial { width:clamp(180px,19vw,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:12px;border:5px solid #25342c;position:relative;color:#f8ecd5;background:repeating-conic-gradient(from -130deg,#b7bba4 0deg 1deg,#596553 1deg 4deg);box-shadow:0 0 0 1px #adb19c,0 6px 0 #17241d,0 15px 23px #0c1c1844 }
 .dial-face { width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;background:radial-gradient(circle at 32% 22%,#59664f,#26392f 73%);border:3px solid #27362a;box-shadow:inset 0 1px 1px #c6c7a877,inset 0 -5px 12px #18291f }
 .dial-face strong { font:clamp(30px,3vw,50px)/1 var(--mono);letter-spacing:-.06em }.dial-face small {font-size:9px;color:#e4e7ce}
