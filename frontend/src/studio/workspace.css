@@ -18,8 +18,8 @@
 .footer-grid nav { display:flex; flex-wrap:wrap; align-content:start; column-gap:17px;row-gap:8px }
 .footer-grid nav a { font-size:14px;color:#edf0e3 }.footer-grid nav a:hover { text-decoration:underline }
 .footer-grid .micro { width:100%;font-size:10px;margin:3px 0 12px }
-.social-icons { display:flex;gap:8px }.social-icons a { width:35px;height:35px;display:grid;place-items:center;border:1px solid #596d59;border-radius:50% }
-.social-icons a:hover { background:#3c513c }.social-icons svg { width:16px;height:16px }
+.social-icons { display:flex;gap:8px }.social-icons a { width:35px;height:35px;display:grid;place-items:center;border:1px solid #596d59;border-radius:50%;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease }
+.social-icons a:hover,.social-icons a:focus-visible { background:var(--social,#3c513c);border-color:var(--social,#596d59);color:#fff;transform:translateY(-2px) scale(1.08) }.social-icons svg { width:16px;height:16px;transition:transform .18s ease }.social-icons a:hover svg,.social-icons a:focus-visible svg { transform:scale(1.08) }
 .foot-base { border-top:1px solid #53644f;margin-top:26px;padding-top:14px;display:flex;justify-content:space-between;color:#b9c6b4;font:10px var(--mono) }
 .hero { justify-content:center;gap:clamp(20px,4vh,45px) }
 .about-studio { background:#e7eade; padding:clamp(50px,8vw,108px) 0 }

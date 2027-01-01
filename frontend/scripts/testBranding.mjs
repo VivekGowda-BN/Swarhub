@@ -35,23 +35,24 @@ try {
     '/favicon-96x96.png': true, '/favicon.ico': true,
     '/art/swarhub-tab-white.png': true, '/apple-touch-icon.png': true,
   });
-  const icon = await page.locator('link[rel=icon][sizes="512x512"]').evaluate(async (link) => {
-    const image = new Image();
-    image.src = link.href;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const context = canvas.getContext('2d');
-    context.drawImage(image, 0, 0);
-    const pixel = (x, y) => [...context.getImageData(x, y, 1, 1).data];
-    return { corner: pixel(0, 0), centre: pixel(canvas.width / 2, canvas.height / 2) };
-  });
-  assert.equal(icon.corner[3], 0, 'The tab icon background must be transparent');
-  const [red, green, blue, opacity] = icon.centre;
-  assert.ok(Math.min(red, green, blue) >= 250, 'The tab clef must render white');
-  assert.equal(opacity, 255, 'The middle of the tab clef must be opaque');
-
+  const iconPixels = await page.locator('link[rel=icon],link[rel=apple-touch-icon]').evaluateAll(links =>
+    Promise.all(links.map(async link => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      const pixel = (x, y) => [...context.getImageData(x, y, 1, 1).data];
+      return [new URL(link.href).pathname, pixel(0, 0), pixel(canvas.width / 2, canvas.height / 2)];
+    })));
+  for (const [path, corner, centre] of iconPixels) {
+    assert.equal(corner[3], 0, `${path} background must be transparent`);
+    assert.ok(Math.min(centre[0], centre[1], centre[2]) >= 250, `${path} clef must render white`);
+    assert.ok(centre[3] >= 250, `${path} middle of the clef must be opaque`);
+  }
   await page.screenshot({ path: join(tmpdir(), 'swarhub-brand-header.png'), clip: { x: 0, y: 0, width: 1280, height: 120 } });
 
   await page.goto('/login');
@@ -61,7 +62,7 @@ try {
   assert.equal(await authMark.evaluate((image) => image.naturalWidth), 512);
   await page.screenshot({ path: join(tmpdir(), 'swarhub-brand-auth.png'), clip: { x: 380, y: 80, width: 520, height: 260 } });
 
-  console.log('PASS header and auth marks, PNG and ICO favicons, and Apple touch icon');
+  console.log('PASS header and auth marks and transparent PNG, ICO and Apple touch icons');
 } finally {
   await browser?.close();
   await server.close();
